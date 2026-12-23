@@ -116,7 +116,28 @@
   // Pairs that look clearly different with typical vision and nearly alike in the simulation.
   const confused = (colors, vision) => pairs(colors).filter(([i, j]) => distance(colors[i], colors[j]) >= 0.1 && distance(simulate(colors[i], vision), simulate(colors[j], vision)) < 0.06);
 
-  const api = { toRgb, toHex, luminance, contrast, shown, level, lab, distance, simulate, simulateRgb, withLightness, repair, extract, pairs, confused };
+  /*
+   * Give the palette jobs. The ground is the lightest or darkest color, text is the color that reads best on it, and the accent
+   * is the most vivid color left. Anything that falls short gets the smallest lightness change that reaches its target.
+   */
+  function roles(colors, dark = false) {
+    const byLight = [...colors].sort((a, b) => lab(b)[0] - lab(a)[0]), ground = dark ? byLight.at(-1) : byLight[0];
+    const strength = (c) => Math.hypot(lab(c)[1], lab(c)[2]), rest = colors.filter((c) => c !== ground).sort((a, b) => contrast(b, ground) - contrast(a, ground));
+    const text = rest[0] || (dark ? '#ffffff' : '#000000'), left = rest.slice(1).sort((a, b) => strength(b) - strength(a)), accent = left[0] || text, second = left[1] || accent;
+    const fix = (c, on, need) => repair(c, on, need) || (luminance(on) > 0.18 ? '#000000' : '#ffffff');
+    const a = fix(accent, ground, 4.5), black = contrast('#000000', a), white = contrast('#ffffff', a);
+    return { ground, text: fix(text, ground, 7), accent: a, onAccent: contrast(ground, a) >= 4.5 ? ground : black > white ? '#000000' : '#ffffff', second: fix(second, ground, 3) };
+  }
+  // A wall color from the picture. Yellows and olives turn to mud when darkened, so other hues are preferred.
+  function wall(colors) { const worth = (c) => { const [, a, b] = lab(c), hue = Math.atan2(b, a) * 57.3; return Math.hypot(a, b) * (hue > 50 && hue < 135 ? 0.3 : 1); }; return withLightness([...colors].sort((a, b) => worth(b) - worth(a))[0], 0.38); }
+  function exportAs(kind, colors, r) {
+    const all = { ...Object.fromEntries(colors.map((c, i) => [`color-${i + 1}`, c])), ground: r.ground, text: r.text, accent: r.accent, 'on-accent': r.onAccent, second: r.second };
+    if (kind === 'json') return JSON.stringify(Object.fromEntries(Object.entries(all).map(([k, v]) => [k, { $type: 'color', $value: v }])), null, 2);
+    if (kind === 'tailwind') return `@theme {\n${Object.entries(all).map(([k, v]) => `  --color-${k.replace('color-', 'painting-')}: ${v};`).join('\n')}\n}`;
+    return `:root {\n${Object.entries(all).map(([k, v]) => `  --${k}: ${v};`).join('\n')}\n}`;
+  }
+
+  const api = { roles, wall, exportAs, toRgb, toHex, luminance, contrast, shown, level, lab, distance, simulate, simulateRgb, withLightness, repair, extract, pairs, confused };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Color = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

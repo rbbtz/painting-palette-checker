@@ -55,19 +55,20 @@
     ctx.putImageData(copy, 0, 0);
   }
 
+  let slot = 0, dark = false;
   function render() {
-    const w = current();
-    $('picture').setAttribute('aria-label', w.title);
-    $('caption').replaceChildren(...(own ? [w.title] : [`${w.artist}, `, el('a', { href: w.link, target: '_blank', rel: 'noopener', text: w.title }), `, ${w.date}. ${w.medium}.`]));
+    const w = current(), r = C.roles(colors, dark); slot = Math.min(slot, colors.length - 1);
+    $('picture').setAttribute('aria-label', `${w.title}. Click to take a color from the picture.`);
+    document.body.style.setProperty('--wall', C.wall(colors)); document.body.style.setProperty('--floor', C.withLightness(C.wall(colors), 0.27));
+    $('caption').replaceChildren(...(own ? [el('strong', { text: w.title })] : [el('strong', { text: w.artist }), el('a', { href: w.link, target: '_blank', rel: 'noopener', text: w.title }), `, ${w.date}`, el('br'), w.medium]));
     document.querySelectorAll('nav button').forEach((b, i) => b.setAttribute('aria-pressed', String(!own && i === work)));
 
-    const all = C.pairs(colors);
-    const good = all.filter(([i, j]) => C.contrast(colors[i], colors[j]) >= 4.5).length;
+    const all = C.pairs(colors), good = all.filter(([i, j]) => C.contrast(colors[i], colors[j]) >= 4.5).length;
     $('headline').textContent = `${good} of ${all.length} color pairs ${good === 1 ? 'is' : 'are'} readable as body text`;
-
-    $('palette').replaceChildren(...colors.map((hex, i) => el('label', { style: { background: see(hex), flexGrow: Math.max(found[i].share, 0.04), flexBasis: 0 }, title: `${hex}, ${Math.round(found[i].share * 100)}% of the picture` },
-      el('input', { type: 'color', value: hex, 'aria-label': `Color ${i + 1}, ${hex}`, on: { change: (e) => { colors[i] = e.target.value; render(); } } }))));
-    $('reset').hidden = colors.every((c, i) => c === found[i].hex);
+    $('palette').replaceChildren(...colors.map((hex, i) => el('button', { type: 'button', 'aria-pressed': String(i === slot), 'data-s': i, title: `${hex}, ${Math.round((found[i]?.share || 0) * 100)}% of the picture`, 'aria-label': `Color ${i + 1}, ${hex}`, style: { background: see(hex), flexGrow: Math.max(found[i]?.share || 0, 0.07) }, on: { click: () => { slot = i; render(); document.querySelector(`[data-s="${i}"]`).focus(); } } })));
+    $('edithint').replaceChildren(el('input', { type: 'color', value: colors[slot], 'aria-label': 'Change the selected color', on: { change: (e) => { colors[slot] = e.target.value; render(); } } }), el('span', { text: `${colors[slot]} is selected. Click the picture to replace it with a color you find there.` }));
+    $('reset').hidden = colors.every((c, i) => c === found[i]?.hex); $('fixall').hidden = colors.every((c) => c === r.ground || C.contrast(c, r.ground) >= 4.5);
+    uses(r, w);
 
     $('vision').replaceChildren(...VISION.map(([id, name]) => el('button', { type: 'button', 'aria-pressed': String(vision === id), 'data-v': id, text: name, on: { click: () => { vision = id; render(); paint(); document.querySelector(`[data-v="${id}"]`).focus(); } } })));
     const mixed = vision === 'typical' ? [] : C.confused(colors, vision);
@@ -84,6 +85,23 @@
     })));
     renderTest();
   }
+
+  // The palette doing real jobs: a poster, a web page and a ticket.
+  function uses(r, w) {
+    const c = Object.fromEntries(Object.entries(r).map(([k, v]) => [k, see(v)])), moved = [['Text', r.text], ['Accent', r.accent], ['Second color', r.second]].filter(([, v]) => !colors.includes(v));
+    $('jobs').textContent = `The ${dark ? 'darkest' : 'lightest'} color becomes the ground and the rest get jobs that suit them. ${moved.length ? `${moved.map(([k]) => k).join(' and ')} ${moved.length > 1 ? 'were' : 'was'} adjusted to stay readable.` : 'Nothing needed adjusting.'}`;
+    $('lightmode').setAttribute('aria-pressed', String(!dark)); $('darkmode').setAttribute('aria-pressed', String(dark));
+    const img = () => el('img', { src: w.src, alt: '' }), name = own ? 'Your picture' : w.artist.split(' ').at(-1) === 'IV' ? w.artist : w.artist;
+    Object.assign($('poster').style, { background: c.ground, color: c.text }); $('poster').replaceChildren(img(), el('strong', { text: name }), el('span', { text: 'March 6 to June 14' }), el('i', { style: { background: c.accent, color: c.onAccent }, text: 'Free on Fridays' }));
+    Object.assign($('site').style, { background: c.ground, color: c.text }); $('site').replaceChildren(el('div', { class: 'bar', style: { borderColor: c.second } }, el('b', { text: 'Harbor Museum' }), el('span', { text: 'Visit' }), el('span', { text: 'Exhibitions' }), el('span', { text: 'Shop' })), el('div', { class: 'body' }, el('div', {}, el('strong', { text: `See ${own ? 'your picture' : w.title} in person` }), el('p', { text: 'On view in Gallery 4 through June. Tours meet at the front desk on weekends.' }), el('em', { style: { background: c.accent, color: c.onAccent }, text: 'Book a time' }), el('u', { style: { color: c.accent }, text: 'Plan a group visit' })), img()));
+    Object.assign($('ticket').style, { background: c.accent, color: c.onAccent }); $('ticket').replaceChildren(el('strong', { text: 'Admit one' }), el('span', { text: 'Saturday, April 11' }), el('span', { text: '2:30 p.m.' }), el('div', { style: { background: c.ground, color: c.text }, text: 'Gallery 4' }));
+  }
+  function sample(e) { const r = $('picture').getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width) * pixels.width), y = Math.floor(((e.clientY - r.top) / r.height) * pixels.height); if (x < 0 || y < 0 || x >= pixels.width || y >= pixels.height) return null; const s = [0, 0, 0]; let n = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const X = x + a, Y = y + b; if (X < 0 || Y < 0 || X >= pixels.width || Y >= pixels.height) continue; const i = (Y * pixels.width + X) * 4; for (let k = 0; k < 3; k++) s[k] += pixels.data[i + k]; n++; } return { hex: C.toHex(s.map((v) => v / n)), x: e.clientX - r.left, y: e.clientY - r.top }; }
+  $('picture').addEventListener('pointermove', (e) => { if (!pixels) return; const s = sample(e), l = $('loupe'); l.hidden = !s; if (s) Object.assign(l.style, { background: see(s.hex), left: `${s.x}px`, top: `${s.y}px` }); });
+  $('picture').addEventListener('pointerleave', () => { $('loupe').hidden = true; });
+  $('picture').addEventListener('click', (e) => { const s = pixels && sample(e); if (s) { colors[slot] = s.hex; render(); } });
+  $('lightmode').onclick = () => { dark = false; render(); }; $('darkmode').onclick = () => { dark = true; render(); };
+  $('fixall').onclick = () => { const g = C.roles(colors, dark).ground; colors = colors.map((c) => (c === g ? c : C.repair(c, g, 4.5) || c)); render(); };
 
   function renderTest() {
     const [t, g] = pick, text = colors[t], ground = colors[g], ratio = C.contrast(text, ground);
@@ -110,7 +128,7 @@
     } } })));
   $('reset').addEventListener('click', start);
   $('copy').addEventListener('click', async () => {
-    const css = `:root {\n${colors.map((c, i) => `  --color-${i + 1}: ${c};`).join('\n')}\n}`;
+    const css = C.exportAs($('kind').value, colors, C.roles(colors, dark));
     let done = false;
     try { await navigator.clipboard.writeText(css); done = true; } catch (e) {
       const area = el('textarea', {}); area.value = css; document.body.append(area); area.select();
