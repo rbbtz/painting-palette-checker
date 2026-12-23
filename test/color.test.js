@@ -51,3 +51,9 @@ test('confused pairs are different to typical vision and alike in the simulation
   assert.deepEqual(C.confused(['#000000', '#ffffff'], 'deutan'), []);
   for (const [i, j] of C.confused(['#a8583c', '#6f7a35', '#1d3f8a'], 'deutan')) assert.ok(i === 0 && j === 1);
 });
+test('assigned jobs always meet their contrast targets, light or dark, for any palette', () => {
+  const sets = [['#233427', '#566440', '#8f7836', '#648191', '#8a9c96', '#bfbda4'], ['#808080'], ['#ff0000', '#00ff00', '#0000ff'], ['#777777', '#787878', '#797979'], ['#101010', '#f8f8f8', '#e0b010']];
+  for (const s of sets) for (const dark of [false, true]) { const r = C.roles(s, dark); assert.ok(C.contrast(r.accent, r.ground) >= 4.5, `accent ${s}`); assert.ok(C.contrast(r.onAccent, r.accent) >= 4.5, `on accent ${s}`); assert.ok(C.contrast(r.second, r.ground) >= 3); assert.ok(C.contrast(r.text, r.ground) >= 4.5, `text ${s} ${r.text} ${r.ground}`); }
+});
+test('a wall is dark enough for white text', () => { for (const c of ['#f2c230', '#1d3f8a', '#e8e0d0', '#c43d3d']) assert.ok(C.contrast(C.wall([c]), '#ffffff') >= 4.5, c); });
+test('exports hold every color', () => { const cs = ['#112233', '#ddeeff', '#cc4422'], r = C.roles(cs); for (const k of ['css', 'json', 'tailwind']) for (const c of cs) assert.ok(C.exportAs(k, cs, r).includes(c)); JSON.parse(C.exportAs('json', cs, r)); });
