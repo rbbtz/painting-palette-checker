@@ -4,7 +4,7 @@
 
 [Open the live demo](https://rbbtz.github.io/painting-palette-checker/)
 
-![A six-color palette from Van Gogh's Wheat Field with Cypresses, with a readability test beside it](docs/screenshot.png)
+![Van Gogh painting on a gallery wall painted to match, with its palette on a wall label](docs/screenshot.png)
 
 ---
 
@@ -41,6 +41,15 @@ The Klimt has a second problem. Its purple and its green are plainly different t
 | Simulates three kinds of color blindness | Names the pairs that stop being different |
 | Accepts your own picture | It is read in the browser and never uploaded |
 | Copies the palette as CSS | The result goes straight into a project |
+| Click the picture to pick a color | Reaches the small accents that an average misses |
+| A poster, a web page and a ticket | A palette can pass every test and still look wrong in use |
+| Light and dark versions | Gives every color a job and adjusts any that would be hard to read |
+| Fix the palette | Applies the smallest change that makes each color readable on the ground |
+| Design tokens and Tailwind | Matches how design and engineering teams share colors |
+
+## How the design works
+
+The page is a gallery wall. It is painted with a color from whichever picture is hanging, and the controls sit on a white wall label at the size a museum would use. Everything below the wall is plain, so the only color on the page is the color being judged.
 
 ## How it works
 
@@ -73,8 +82,7 @@ These are proposed measures. The project has not been tested with users yet.
 ## What I would do next
 
 1. Watch five designers use it on a real project and see whether they accept the repairs.
-2. Let the designer pin a color, so an accent stays in the palette whatever its size.
-3. Search The Met's collection from the page.
+2. Search The Met's collection from the page.
 
 ## Run it
 
@@ -88,11 +96,11 @@ npm test
 
 ```
 index.html             the page
-src/color.js           contrast, extraction, repair and simulation
+src/color.js           contrast, extraction, repair, simulation, roles and exports
 src/app.js             interface
 data/works.js          six public domain images with their catalog details
 scripts/get_works.py   downloads the images from The Met's collection API
-test/                  9 tests, including published reference values
+test/                  tests, including published reference values
 ```
 
 Built with JavaScript, Python, HTML and CSS, with no frameworks.
