@@ -80,7 +80,7 @@
     grid.replaceChildren(...colors.flatMap((ground, g) => colors.map((text, t) => {
       if (g === t) return el('div', { class: 'self' }, el('span', { class: 'chip', style: { background: see(ground) } }), el('small', { text: ground }));
       const ratio = C.contrast(text, ground), level = C.level(ratio);
-      return el('button', { type: 'button', 'aria-pressed': String(pick[0] === t && pick[1] === g), 'data-p': `${t}-${g}`, 'aria-label': `${text} text on ${ground}: ${C.shown(ratio)}, ${WORDS[level]}`, on: { click: () => { pick = [t, g]; render(); document.querySelector(`[data-p="${t}-${g}"]`).focus(); } } },
+      return el('button', { type: 'button', 'aria-pressed': String(pick[0] === t && pick[1] === g), 'data-p': `${t}-${g}`, 'aria-label': `Aa ${C.shown(ratio)} ${WORDS[level]}: ${text} text on ${ground}`, on: { click: () => { pick = [t, g]; render(); document.querySelector(`[data-p="${t}-${g}"]`).focus(); } } },
         el('span', { class: 'chip', style: { background: see(ground), color: see(text) }, text: 'Aa' }), el('small', { class: ratio >= 4.5 ? 'yes' : 'no', text: C.shown(ratio) }), el('small', { class: ratio >= 4.5 ? 'yes' : 'no', text: WORDS[level] }));
     })));
     renderTest();
