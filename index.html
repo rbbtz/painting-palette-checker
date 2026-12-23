@@ -6,17 +6,18 @@
 <title>Painting Palette Checker</title>
 <meta name="description" content="Take a color palette from a painting and see which colors can be read as text on a screen.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23223a5e'/%3E%3Crect x='16' width='16' height='32' fill='%23e0b64c'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://rbbtz.github.io/painting-palette-checker/"><meta name="author" content="Rob Betz"><meta property="og:type" content="website"><meta property="og:title" content="Painting Palette Checker"><meta property="og:description" content="Take a color palette from a painting and see which colors can be read as text on a screen."><meta property="og:url" content="https://rbbtz.github.io/painting-palette-checker/"><meta property="og:image" content="https://rbbtz.github.io/painting-palette-checker/docs/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<section class="gallery">
+<header class="gallery">
   <p class="name">Painting Palette Checker</p>
   <div class="hang"><figure><div class="frame"><canvas id="picture" role="img" tabindex="0"></canvas><span id="loupe" hidden></span></div></figure>
   <div class="placard"><h1 id="headline"></h1><p id="caption"></p><div class="palette" id="palette"></div><p class="hint" id="edithint"></p>
   <p class="buttons"><button type="button" id="fixall">Fix the palette</button><button type="button" id="reset">Back to the picture's colors</button></p></div></div>
   <nav id="works" aria-label="Choose a picture"></nav>
-</section>
+</header>
 <main>
   <section><div class="top"><div><h2>What the palette looks like at work</h2><p id="jobs"></p></div><div class="switch" role="group" aria-label="Background"><button type="button" id="lightmode">Light ground</button><button type="button" id="darkmode">Dark ground</button></div></div>
   <div class="uses"><div class="poster" id="poster"></div><div class="site" id="site"></div><div class="ticket" id="ticket"></div></div>
@@ -27,7 +28,7 @@
     <div class="scroll"><div class="grid" id="grid"></div></div>
     <p class="hint">The number is the contrast ratio. Body text needs 4.5. Large text needs 3. Click any pair to test it.</p></section>
   <section class="test" id="test" aria-live="polite"></section>
-  <footer>By <a href="https://github.com/rbbtz">Rob Betz</a>. Pictures are in the public domain, from The Metropolitan Museum of Art's Open Access collection. A picture you add stays in your browser and is never uploaded. The exhibition details in the samples are invented.</footer>
+  <footer>By <a href="https://github.com/rbbtz">Rob Betz</a>. <a href="https://github.com/rbbtz/painting-palette-checker">See the code</a>. Pictures are in the public domain, from The Metropolitan Museum of Art's Open Access collection. A picture you add stays in your browser and is never uploaded. The exhibition details in the samples are invented.</footer>
 </main>
 <script src="data/works.js"></script>
 <script src="src/color.js"></script>
