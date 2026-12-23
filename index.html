@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painting Palette Checker</title>
+<meta name="description" content="Take a color palette from a painting and see which colors can be read as text on a screen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23223a5e'/%3E%3Crect x='16' width='16' height='32' fill='%23e0b64c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <p class="name">Painting Palette Checker</p>
+  <nav id="works" aria-label="Choose a picture"></nav>
+</header>
+<main>
+  <section class="show">
+    <figure><canvas id="picture" role="img"></canvas><figcaption id="caption"></figcaption></figure>
+    <div class="side">
+      <h1 id="headline"></h1>
+      <div class="palette" id="palette"></div>
+      <p class="hint">Click a color to change it. The widths show how much of the picture each color covers.</p>
+      <p><button type="button" id="reset">Back to the picture's colors</button> <button type="button" id="copy">Copy as CSS</button> <span id="copied" role="status"></span></p>
+    </div>
+  </section>
+  <section>
+    <h2>Every color as text on every other color</h2>
+    <div class="vision" id="vision" role="group" aria-label="Color vision"></div>
+    <p id="visionnote"></p>
+    <div class="scroll"><div class="grid" id="grid"></div></div>
+    <p class="hint">The number is the contrast ratio. Body text needs 4.5. Large text needs 3. Click any pair to test it.</p>
+  </section>
+  <section class="test" id="test" aria-live="polite"></section>
+  <footer>Pictures: public domain, from The Metropolitan Museum of Art's Open Access collection. A picture you add stays in your browser and is never uploaded.</footer>
+</main>
+<script src="data/works.js"></script>
+<script src="src/color.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
