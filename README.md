@@ -4,6 +4,8 @@
 
 [Open the live demo](https://rbbtz.github.io/painting-palette-checker/)
 
+[![Test](https://github.com/rbbtz/painting-palette-checker/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/painting-palette-checker/actions/workflows/test.yml)
+
 ![Van Gogh painting on a gallery wall painted to match, with its palette on a wall label](docs/screenshot.png)
 
 ---
@@ -108,6 +110,24 @@ Built with JavaScript, Python, HTML and CSS, with no frameworks.
 ## Image credits
 
 All six images are public domain, from [The Met's Open Access collection](https://www.metmuseum.org/art/collection). Each one links to its catalog page in the demo. This project is not affiliated with The Met.
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
+```
 
 ## About
 
