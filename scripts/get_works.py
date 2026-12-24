@@ -61,5 +61,8 @@ for number, title in WORKS.items():
                   "medium": record["medium"], "link": record["objectURL"],
                   "src": "data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode()})
     print(title, "|", record["artistDisplayName"], "|", record["objectDate"], "|", record["creditLine"], "|", picture.size, len(data.getvalue()) // 1024, "KB")
-OUT.write_text("/* Written by scripts/get_works.py. Public domain images from The Met's Open Access collection. */\nwindow.WORKS = "
-               + json.dumps(works, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+HEAD = "/* Written by scripts/get_works.py. Public domain images from The Met's Open Access collection. */\n"
+# The first painting loads with the page. The rest go in a second file, so they never hold it up.
+more = [work.pop("src") for work in works[1:]]
+OUT.write_text(HEAD + "window.WORKS = " + json.dumps(works, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+OUT.with_name("more.js").write_text(HEAD + "window.MORE = " + json.dumps(more, indent=1) + ";\n", encoding="utf-8")
