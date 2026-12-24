@@ -6,7 +6,7 @@
 
 [![Test](https://github.com/rbbtz/painting-palette-checker/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/painting-palette-checker/actions/workflows/test.yml)
 
-![Van Gogh painting on a gallery wall painted to match, with its palette on a wall label](docs/screenshot.png)
+![Van Gogh painting on flat color taken from the picture, with its palette beside it](docs/screenshot.png)
 
 ---
 
@@ -51,7 +51,7 @@ The Klimt has a second problem. Its purple and its green are plainly different t
 
 ## How the design works
 
-The page is a gallery wall. It is painted with a color from whichever picture is hanging, and the controls sit on a white wall label at the size a museum would use. Everything below the wall is plain, so the only color on the page is the color being judged.
+The strongest color in the picture fills the wall, with a darker square behind the painting. Below it, every color pair is shown as a square on a ground, the format Josef Albers used from 1950 to study how colors change each other. The rest of the page is black and white, so the only color is the color being judged.
 
 ## How it works
 
