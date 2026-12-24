@@ -374,6 +374,19 @@
     $('test').replaceChildren(el('h2', { text: title }), el('div', { class: 'compare' }, ...boxes));
   }
 
+  // The first painting comes with the page. The other five follow once it is on screen.
+  const BLANK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'/%3E";
+  const rest = new Promise((done) => {
+    const more = el('script', { src: 'data/more.js' });
+    more.onload = () => {
+      window.MORE.forEach((src, i) => {
+        WORKS[i + 1].src = src;
+        $('works').querySelectorAll('img')[i + 1].src = src;
+      });
+      done();
+    };
+    window.addEventListener('load', () => setTimeout(() => document.head.append(more), 600));
+  });
   $('works').append(
     ...WORKS.map((w, i) =>
       el(
@@ -383,14 +396,15 @@
           title: `${w.title}, ${w.artist}`,
           'aria-label': `${w.title}, ${w.artist}`,
           on: {
-            click: () => {
+            click: async () => {
               own = null;
               work = i;
-              open(w);
+              await rest;
+              if (!own && work === i) open(w);
             },
           },
         },
-        el('img', { src: w.src, alt: '' }),
+        el('img', { src: w.src || BLANK, alt: '' }),
       ),
     ),
     el(
