@@ -1,4 +1,4 @@
-/* A museum wall. The wall is painted with the picture's strongest color, and the controls sit on a wall label. */
+/* Squares inside squares, after Josef Albers and his Homage to the Square. The picture's strongest color fills the wall, and each color pair is shown as a square on a ground. */
 :root {
   --wall: #3a4a63;
   --floor: #26324a;
@@ -18,7 +18,7 @@ body {
   background: #fff;
   color: var(--ink);
   font:
-    400 17px / 1.5 Gantari,
+    400 17px / 1.5 "Albert Sans",
     system-ui,
     sans-serif;
 }
@@ -39,7 +39,7 @@ select {
   outline-offset: 3px;
 }
 .gallery {
-  background: linear-gradient(var(--wall) 0 calc(100% - 92px), var(--floor) calc(100% - 92px));
+  background: var(--wall);
   color: #fff;
   padding: 22px clamp(16px, 4vw, 60px) 24px;
   transition: background 0.5s;
@@ -50,27 +50,27 @@ select {
 }
 .hang {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr);
-  gap: clamp(28px, 5vw, 84px);
-  align-items: center;
-  padding: clamp(24px, 4vw, 56px) 0;
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding: clamp(20px, 2.4vw, 32px) 0;
 }
 figure {
   display: flex;
   justify-content: center;
+  align-items: center;
+  background: var(--floor);
+  padding: clamp(24px, 5vw, 76px) clamp(20px, 5vw, 76px) clamp(16px, 2.4vw, 36px);
+  transition: background 0.5s;
 }
 .frame {
   position: relative;
-  border: clamp(10px, 1.4vw, 18px) solid #2b2018;
-  outline: 3px solid #b08a4a;
-  outline-offset: -6px;
-  box-shadow: 0 26px 34px -10px #00000080;
   background: #000;
 }
 .frame canvas {
   display: block;
   max-width: 100%;
-  max-height: 66vh;
+  max-height: 62vh;
   height: auto;
   width: auto;
   cursor: crosshair;
@@ -88,14 +88,16 @@ figure {
 .placard {
   background: #fff;
   color: var(--ink);
-  padding: 26px 26px 28px;
-  box-shadow: 0 3px 5px #00000045;
+  padding: 28px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 h1 {
-  font-size: clamp(28px, 2.9vw, 40px);
-  line-height: 1.06;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-size: clamp(31px, 3.5vw, 54px);
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.055em;
 }
 #caption {
   margin: 16px 0 18px;
@@ -110,8 +112,9 @@ h1 {
 }
 .palette {
   display: flex;
-  height: 84px;
+  height: 132px;
   gap: 0;
+  margin-top: 10px;
 }
 .palette button {
   border: 0;
@@ -124,7 +127,7 @@ h1 {
 }
 .palette button[aria-pressed="true"] {
   transform: translateY(-10px);
-  height: 94px;
+  height: 142px;
 }
 .palette button[aria-pressed="true"]::after {
   content: "";
@@ -164,11 +167,11 @@ input[type="color"] {
   margin-top: 16px;
 }
 button {
-  border: 2px solid var(--ink);
+  border: 3px solid var(--ink);
   background: #fff;
   color: var(--ink);
-  padding: 7px 14px;
-  font-weight: 600;
+  padding: 8px 15px;
+  font-weight: 700;
   cursor: pointer;
   border-radius: 0;
 }
@@ -207,9 +210,9 @@ nav img {
 nav label {
   flex: none;
   position: relative;
-  font-weight: 600;
-  border: 2px solid #fff;
-  padding: 8px 14px;
+  font-weight: 700;
+  border: 3px solid #fff;
+  padding: 9px 15px;
   cursor: pointer;
   align-self: center;
 }
@@ -231,10 +234,10 @@ main section {
   margin-top: 54px;
 }
 h2 {
-  font-size: 32px;
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: clamp(30px, 3.3vw, 46px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.05em;
 }
 .top {
   display: flex;
@@ -254,7 +257,7 @@ h2 {
   flex-wrap: wrap;
 }
 .switch button {
-  margin-right: -2px;
+  margin-right: -3px;
 }
 .switch button[aria-pressed="true"] {
   background: var(--ink);
@@ -283,10 +286,10 @@ h2 {
   object-fit: cover;
 }
 .poster strong {
-  font-size: 39px;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  font-weight: 800;
+  font-size: 46px;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  font-weight: 900;
   margin-top: 8px;
 }
 .poster span {
@@ -382,8 +385,8 @@ h2 {
   font-weight: 600;
 }
 select {
-  padding: 8px;
-  border: 2px solid var(--ink);
+  padding: 9px;
+  border: 3px solid var(--ink);
   background: #fff;
 }
 .vision {
@@ -396,7 +399,7 @@ select {
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(112px, 1fr));
-  gap: 4px;
+  gap: 6px;
   min-width: 700px;
 }
 .grid button {
@@ -407,12 +410,12 @@ select {
 }
 .grid .chip {
   display: block;
-  height: 58px;
-  font-size: 25px;
-  font-weight: 600;
-  line-height: 58px;
+  height: 112px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 44px;
   text-align: center;
-  border: 1px solid #00000018;
+  position: relative;
 }
 .grid button[aria-pressed="true"] .chip {
   outline: 4px solid var(--ink);
@@ -442,8 +445,11 @@ select {
 }
 .sample strong {
   display: block;
-  font-size: 28px;
-  line-height: 1.2;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
 }
 .compare p {
   margin: 10px 0;
@@ -458,6 +464,16 @@ footer {
 }
 footer a {
   color: inherit;
+}
+.grid button .chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 58px;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: currentColor;
 }
 @media (max-width: 900px) {
   .hang,
