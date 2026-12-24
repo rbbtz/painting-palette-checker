@@ -10,11 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="src/style.css">
+<script defer blocking="render" src="data/works.js"></script>
+<script defer blocking="render" src="src/color.js"></script>
+<script defer blocking="render" src="src/app.js"></script>
 </head>
 <body>
 <header class="gallery">
   <p class="name">Painting Palette Checker</p>
-  <div class="hang"><figure><div class="frame"><canvas id="picture" role="img" tabindex="0"></canvas><span id="loupe" hidden></span></div></figure>
+  <div class="hang"><figure><div class="frame"><canvas id="picture" width="561" height="439" role="img" tabindex="0"></canvas><span id="loupe" hidden></span></div></figure>
   <div class="placard"><h1 id="headline"></h1><p id="caption"></p><div class="palette" id="palette"></div><p class="hint" id="edithint"></p>
   <p class="buttons"><button type="button" id="fixall">Fix the palette</button><button type="button" id="reset">Back to the picture's colors</button></p></div></div>
   <nav id="works" aria-label="Choose a picture"></nav>
@@ -31,8 +34,5 @@
   <section class="test" id="test" aria-live="polite"></section>
   <footer>By <a href="https://github.com/rbbtz">Rob Betz</a>. <a href="https://github.com/rbbtz/painting-palette-checker">See the code</a>. Pictures are in the public domain, from The Metropolitan Museum of Art's Open Access collection. A picture you add stays in your browser and is never uploaded. The exhibition details in the samples are invented.</footer>
 </main>
-<script src="data/works.js"></script>
-<script src="src/color.js"></script>
-<script src="src/app.js"></script>
 </body>
 </html>
