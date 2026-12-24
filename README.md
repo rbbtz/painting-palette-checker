@@ -100,7 +100,8 @@ npm test
 index.html             the page
 src/color.js           contrast, extraction, repair, simulation, roles and exports
 src/app.js             interface
-data/works.js          six public domain images with their catalog details
+data/works.js          catalog details for six public domain paintings, and the first image
+data/more.js           the other five images, loaded after the page is on screen
 scripts/get_works.py   downloads the images from The Met's collection API
 test/                  tests, including published reference values
 ```
